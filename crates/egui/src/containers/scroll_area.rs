@@ -826,14 +826,6 @@ impl ScrollArea {
                         }
                     }
                 } else {
-                    // Apply the cursor velocity to the scroll area when the user releases the drag.
-                    if content_response_option
-                        .as_ref()
-                        .is_some_and(|response| response.drag_stopped_by(PointerButton::Middle))
-                    {
-                        state.vel = direction_enabled.to_vec2()
-                            * ui.input(|input| input.pointer.velocity());
-                    }
                     for d in 0..2 {
                         // Kinetic scrolling
                         let stop_speed = 20.0; // Pixels per second.
