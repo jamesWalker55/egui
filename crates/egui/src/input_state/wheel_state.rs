@@ -159,7 +159,7 @@ impl WheelState {
     }
 
     pub fn after_events(&mut self, time: f64, dt: f32) {
-        let t = crate::emath::exponential_smooth_factor(0.90, 0.1, dt); // reach _% in _ seconds. TODO(emilk): parameterize
+        let t = crate::emath::exponential_smooth_factor(0.90, 0.02, dt); // reach _% in _ seconds. TODO(emilk): parameterize
 
         if self.unprocessed_wheel_delta != Vec2::ZERO {
             for d in 0..2 {
