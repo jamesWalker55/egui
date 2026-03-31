@@ -8,9 +8,9 @@ use emath::GuiRounding as _;
 use epaint::{Color32, Direction, Margin, Shape};
 
 use crate::{
-    Context, CursorIcon, Id, NumExt as _, Pos2, Rangef, Rect, Response, Sense, Ui, UiBuilder,
-    UiKind, UiStackInfo, Vec2, Vec2b, WidgetInfo, emath, epaint, lerp, pass_state, pos2, remap,
-    remap_clamp,
+    Context, CursorIcon, Id, NumExt as _, PointerButton, Pos2, Rangef, Rect, Response, Sense, Ui,
+    UiBuilder, UiKind, UiStackInfo, Vec2, Vec2b, WidgetInfo, emath, epaint, lerp, pass_state,
+    pos2, remap, remap_clamp,
 };
 
 #[derive(Clone, Copy, Debug)]
@@ -814,7 +814,7 @@ impl ScrollArea {
 
                 if content_response_option
                     .as_ref()
-                    .is_some_and(|response| response.dragged())
+                    .is_some_and(|response| response.dragged_by(PointerButton::Middle))
                 {
                     for d in 0..2 {
                         if direction_enabled[d] {
@@ -829,7 +829,7 @@ impl ScrollArea {
                     // Apply the cursor velocity to the scroll area when the user releases the drag.
                     if content_response_option
                         .as_ref()
-                        .is_some_and(|response| response.drag_stopped())
+                        .is_some_and(|response| response.drag_stopped_by(PointerButton::Middle))
                     {
                         state.vel = direction_enabled.to_vec2()
                             * ui.input(|input| input.pointer.velocity());
@@ -854,7 +854,7 @@ impl ScrollArea {
 
                 // Set the desired mouse cursors.
                 if let Some(response) = &content_response_option {
-                    if response.dragged()
+                    if response.dragged_by(PointerButton::Middle)
                         && let Some(cursor) = on_drag_cursor
                     {
                         ui.set_cursor_icon(cursor);
